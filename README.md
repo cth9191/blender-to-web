@@ -213,6 +213,6 @@ Its full write-up, four-step guide and prompts are in [`examples/infinity-hero/R
 
 Built by Chase AI with Claude. The engine, jet, film and page are original work made with these skills.
 
-No reuse licence has been granted for the authored code and assets yet; their reuse rights are reserved. Third-party files keep their own notices: [Three.js, MIT](examples/infinity-hero/outputs/infinity-site/vendor/three/LICENSE) and [Inter, SIL Open Font License](examples/infinity-hero/outputs/infinity-site/assets/Inter-OFL.txt).
+Everything authored here (the skills, scripts, examples and images) is under the [MIT licence](LICENSE): use it, change it, ship it, keep the notice. Third-party files keep their own notices: [Three.js, MIT](examples/infinity-hero/outputs/infinity-site/vendor/three/LICENSE) and [Inter, SIL Open Font License](examples/infinity-hero/outputs/infinity-site/assets/Inter-OFL.txt).
 
 Blender, Three.js, Claude, Codex and Higgsfield are independent projects and products; this repository is not an official integration from their makers.

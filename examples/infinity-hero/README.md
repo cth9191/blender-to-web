@@ -327,6 +327,6 @@ To improve the workflow, include the concept, changed asset contract, relevant s
 
 ## Credits and licensing
 
-No reuse license has been granted for the authored code and assets yet; their reuse rights are reserved. Third-party files retain their existing notices: [Three.js MIT](outputs/infinity-site/vendor/three/LICENSE) and [Inter SIL Open Font License](outputs/infinity-site/assets/Inter-OFL.txt).
+The authored code and assets are under the [MIT licence](../../LICENSE). Third-party files retain their existing notices: [Three.js MIT](outputs/infinity-site/vendor/three/LICENSE) and [Inter SIL Open Font License](outputs/infinity-site/assets/Inter-OFL.txt).
 
 Blender, Three.js, Codex and Figma are independent projects/products; this repository is not an official integration from their maintainers. The package contains our project files and generated reference imagery, not third-party source videos or account cookies.
