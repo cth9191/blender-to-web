@@ -30,10 +30,17 @@
 
 Two agent skills, and everything they were made from.
 
-| | Skill | What it does |
-|---|---|---|
-| **1** | [`blender-by-parts`](skills/blender-by-parts) | Builds a detailed object in Blender from one file of numbers, with a lead agent that never models, one builder agent per section, and fresh agents that check the numbers and judge the result blind. Ends in a film rendered on your GPU or rented ones. |
-| **2** | [`blender-to-web`](skills/blender-to-web) | Takes a Blender model to a live web page and keeps it looking like the render: cuts only what cannot be seen, bakes the real materials, and gives a page the pieces to drag, recolour and pull apart. |
+<table>
+  <tr><th width="200">Skill</th><th>What it does</th></tr>
+  <tr>
+    <td><a href="skills/blender-by-parts"><b>blender-by-parts</b></a></td>
+    <td>Builds a detailed object in Blender from one file of numbers, with a lead agent that never models, one builder agent per section, and fresh agents that check the numbers and judge the result blind. Ends in a film rendered on your GPU or rented ones.</td>
+  </tr>
+  <tr>
+    <td><a href="skills/blender-to-web"><b>blender-to-web</b></a></td>
+    <td>Takes a Blender model to a live web page and keeps it looking like the render: cuts only what cannot be seen, bakes the real materials, and gives a page the pieces to drag, recolour and pull apart.</td>
+  </tr>
+</table>
 
 They work together or alone. Everything below was made with them: an original jet engine, a jet round it, a 22-second film and a launch page.
 
