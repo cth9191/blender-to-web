@@ -1,0 +1,3 @@
+# Work on this skill
+
+Read SKILL.md and the relevant references. For a heavy film model, follow references/heavy-model.md and use the scripts in scripts/ (they are re-runnable and never write into the source .blend). The runnable light-route example (the infinity hero) lives in the repository under examples/infinity-hero; copy it with examples/new_hero_project.py for a new concept rather than overwriting it. Document which asset-specific assumptions change. Preserve dependencies and their licence notices. Validation reports and measured numbers in the docs are historical evidence unless rerun.

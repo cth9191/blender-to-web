@@ -5,3 +5,5 @@ __pycache__/
 .env.*
 !.env.example
 node_modules/
+.render.lock/
+web_work/

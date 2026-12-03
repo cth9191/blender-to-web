@@ -1,330 +1,211 @@
-# Blender to Web
+<p align="center">
+  <img src="docs/img/hero.gif" alt="A jet engine turning: wireframe wiping into one colour per part" width="100%">
+</p>
 
-**Build living 3D website heroes from editable Blender assets.**
+<h1 align="center">Blender to Web</h1>
 
-An agent skill, a runnable reference project, and a documented workflow for going from a visual concept to Blender geometry to real-time browser interaction. Created from the APERTURE experiments by Chase AI with Codex.
+<p align="center">
+  <b>Describe a thing in numbers. A team of agents builds it in Blender.<br>The same model becomes a film and a live web page. Nobody models by hand.</b>
+</p>
 
-![APERTURE infinity hero](assets/reference-project/outputs/landing-build/desktop-hero.png)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#the-first-prompt">First prompt</a> ·
+  <a href="#how-the-build-works">How the build works</a> ·
+  <a href="#to-the-web">To the web</a> ·
+  <a href="#what-it-cost-and-what-it-cannot-do">Cost and limits</a> ·
+  <a href="#the-original-example">The original example</a>
+</p>
 
-The infinity above is real geometry in the browser. You can brush its tiles apart, drag to rotate, click to expand and reassemble, and watch a light wave travel around its surface. Scrolling carries it through a story before a working, fictional notebook demo.
+<table align="center">
+  <tr>
+    <td align="center"><b>252</b><br><sub>separate parts per engine</sub></td>
+    <td align="center"><b>3.0 million</b><br><sub>triangles per engine</sub></td>
+    <td align="center"><b>0</b><br><sub>parts modelled by hand</sub></td>
+    <td align="center"><b>61 fps</b><br><sub>live in a browser, 1.66 M triangles</sub></td>
+  </tr>
+</table>
 
-[Run the example](#run-the-example) · [Install the skill](#install-the-codex-skill) · [Four-step practical guide](#four-step-practical-guide) · [Prompt library](references/prompts.md) · [Blender source](assets/reference-project/outputs/infinity-sculpture/build.py)
+---
 
-## What this does
+Two agent skills, and everything they were made from.
 
-- Preserves a repeatable process: concept, graybox, detailed model, export, browser interaction, visual comparison and verification.
-- Provides editable Blender Python and `.blend` files, an efficient `.glb`, a Three.js website, and still-image fallbacks.
-- Demonstrates shared geometry and instancing, local spring motion, click-versus-drag handling, a shader light pulse and scroll storytelling.
-- Gives an AI coding agent the asset contracts and lessons it needs to adapt the method to a new design.
-- Includes original saved concept/mockup prompts, separately labeled new prompt recipes, and historical validation evidence.
+| | Skill | What it does |
+|---|---|---|
+| **1** | [`blender-by-parts`](skills/blender-by-parts) | Builds a detailed object in Blender from one file of numbers, with a lead agent that never models, one builder agent per section, and fresh agents that check the numbers and judge the result blind. Ends in a film rendered on your GPU or rented ones. |
+| **2** | [`blender-to-web`](skills/blender-to-web) | Takes a Blender model to a live web page and keeps it looking like the render: cuts only what cannot be seen, bakes the real materials, and gives a page the pieces to drag, recolour and pull apart. |
 
-This is a workflow and example code, not a Blender plugin or a one-click converter. Blender physics, hair dynamics, constraints and lighting do not automatically become browser behavior. The runtime implements its own motion and lighting.
+They work together or alone. Everything below was made with them: an original jet engine, a jet round it, a 22-second film and a launch page.
 
-## How we built the original
+<p align="center">
+  <img src="docs/img/engine.jpg" alt="The finished engine, rendered in Blender" width="49%">
+  <img src="docs/img/film.jpg" alt="A frame of the film: both engines lit" width="49%">
+</p>
 
-**Blender to Web was created after these experiments.** We first built and refined the shell and infinity using existing skills, executable tools and custom code, then packaged the successful handoff and lessons into this repository.
+## Install
 
-| What we used | Role in the original work |
-| --- | --- |
-| Image-generation tools | Visual concepts and landing-page mockups to guide the build |
-| Blender Agent Studio skills | Modeling, rendering, animation, asset validation and iterative refinement guidance; its MCP integration guidance also helped assess connection options |
-| Blender Python through the command line | Actual scene construction, rendering, GLB export and fresh-import validation; the reproducible scripts are included here |
-| Native computer use | Opened and visually inspected the earlier shell scene in Blender; separate from the scripted build and rendered-image checks |
-| Frontend Design and Impeccable skills | Website composition, design refinement and review |
-| Custom Three.js code and browser checks | Live motion, visitor interactions, lighting, scroll behavior, screenshots and runtime verification |
-
-We checked a configured Blender MCP connection, but its live scene connection failed because the add-on server was not listening. The build proceeded through scripts; a working Blender MCP was not the mechanism that produced these assets. MCP remains an optional way to inspect or edit an open scene when available.
-
-A **skill supplies instructions**, while a **tool executes actions**. This new skill captures the Blender-to-browser workflow and working reference; it does not bundle those other skills, install Blender, supply an image generator or replace general modeling expertise. You do not need our entire original skill collection to run the example or its included Blender scripts. For a new complex asset, complementary Blender and design skills can still help.
-
-The four-step guide below is the simplified workflow we distilled afterward. The original work involved multiple experiments and revisions, rather than one prompt producing the finished website.
-
-## What to install
-
-| What you want to do | Requirements |
-| --- | --- |
-| View the supplied website | [Node.js](https://nodejs.org/en/download) and a browser; a hardware-accelerated WebGL 2 browser is needed for live 3D |
-| Download the repository | Git, or GitHub's **Code → Download ZIP** |
-| Use the agent skill | Codex plus this skill; Python 3.10+ for the optional installer/copy helper |
-| Follow our modeling workflow for a new asset (recommended) | Separately install [Blender Agent Studio](https://github.com/ifBars/blender-agent-studio#install); see [companion skills](#recommended-companion-skills) |
-| Rebuild or edit the sculpture | [Blender](https://www.blender.org/download/); reference authored with Blender 5.2.1 LTS |
-| Run the saved browser checks | Python, Playwright and installed Google Chrome; see [testing](#testing-and-known-limits) |
-| Convert a rebuilt macro render to WebP | Python with Pillow |
-
-The ready-to-run website does **not** require Blender, Figma, a Blender MCP server, an API key, a paid image/video model, or an npm dependency install. Three.js and Inter are included locally with their license notices.
-
-The reference was tested using Node 22.22.2, Python 3.13.7, Windows Chrome and an RTX 5090. Node's current LTS is a suitable starting point for new installs. Other environments need their own performance verification.
-
-## Recommended companion skills
-
-**For the four-step tutorial, we recommend installing Blender Agent Studio alongside Blender to Web before starting a new model.** It is an independent AI skill collection available as a Codex plugin. It does not come with Blender and is not included by this repository's installer.
-
-Follow the [Blender Agent Studio installation guide](https://github.com/ifBars/blender-agent-studio#install), which also links to a skills-only option. The full plugin currently requires Codex with plugin support, Blender and Bun 1.3.5 or newer. Open a new Codex task after installation. Its optional tooling is separate from the Blender Lab live connection discussed above; installing skills alone does not establish that connection.
-
-Blender Agent Studio guides modeling, rendering and validation. Blender to Web guides export, browser interaction and website integration. To use them together, add this sentence to the step-one prompt below:
-
-```text
-Also use the installed Blender Agent Studio modeling, rendering and
-asset-validation skills when we reach the Blender stage.
-```
-
-Frontend Design or Impeccable can additionally help with page design. These companion skills are recommendations for authoring new work; running the supplied website or rebuilding it with the included scripts does not require them. Our local Blender Agent Studio collection had adaptations, so the latest upstream package may differ from the one used for the original experiments.
-
-## Run the example
+You need [Claude Code](https://claude.com/claude-code) (or another agent that reads skills), [Blender](https://www.blender.org/download/) 5.x, Python 3.10+ with Pillow (`pip install pillow`), and for the web skill [Node.js](https://nodejs.org/) 20+. ffmpeg if you work with video. You never open Blender's window.
 
 ```sh
 git clone https://github.com/cth9191/blender-to-web.git
 cd blender-to-web
-node assets/reference-project/outputs/infinity-site/server.cjs
+python install.py            # both skills into ~/.claude/skills
 ```
 
-Open **http://127.0.0.1:4175/**. Stop the server with `Ctrl+C`. It binds to localhost; this does not publish a website.
+`python install.py --codex` installs for Codex, `--skills-dir PATH` anywhere else, `--only blender-to-web` just one. For the web tools, run `npm install` once in the installed `blender-to-web/scripts` folder (the installer prints the path).
 
-If port 4175 is already occupied, choose another port:
-
-```powershell
-# Windows PowerShell
-$env:PORT = '4180'
-node assets/reference-project/outputs/infinity-site/server.cjs
-```
+**Try the tools in two minutes, with no agents**, on the small test object that ships with the skill:
 
 ```sh
-# macOS / Linux
-PORT=4180 node assets/reference-project/outputs/infinity-site/server.cjs
+python skills/blender-by-parts/scripts/new_project.py ~/beacon-test --example
+cd ~/beacon-test
+python tools/bl.py --log logs/all.log -- --views q_front,side,head --out previews/all/r1
+python tools/bl.py --log logs/assembly.log --extra tools/assembly_check.py -- --views none
 ```
 
-Then open **http://127.0.0.1:4180/**. Open through the server, not by double-clicking `index.html`.
+The first line each run prints is the Blender it found. If you have more than one, write the full path of the one you want in `blender_path.txt` in the project folder.
 
-### Try these interactions
+## The first prompt
 
-1. Move over the infinity to disturb a local patch of tiles.
-2. Click to expand; click again to reassemble.
-3. Drag to rotate, then release for damped inertia.
-4. Leave it alone to see the yellow light wave.
-5. Scroll in a viewport wider than 1000 px to see the sculpture separate and reconnect while the text travels upward.
-6. Choose a notebook question, open its source, or copy its answer.
-7. Use **Pause motion** or enable reduced motion to inspect the fallback behavior.
-
-Coarse-pointer mobile, reduced-motion and data-saving contexts use a still. Narrow fine-pointer desktop layouts keep the live hero but show the story as normal document sections. Graphics initialization or performance problems may also select a fallback.
-
-## Install the Codex skill
-
-From the cloned repository:
-
-```sh
-python scripts/install_skill.py
-```
-
-Use `python3` if that is your Python command. The installer respects `CODEX_HOME`, otherwise uses `~/.codex/skills/blender-to-web`. It excludes Git history and refuses to overwrite an existing installation. For a custom location:
-
-```sh
-python scripts/install_skill.py --skills-dir /path/to/skills
-```
-
-Alternatively, copy this repository's files into a folder named `blender-to-web` inside your Codex skills directory, omitting `.git`. Open a fresh Codex task, then try:
-
-> Use $blender-to-web to create an interactive robotic iris hero for a fictional optics product. Start with a visual direction, design the geometry and interaction contract, and use the APERTURE reference where appropriate.
-
-The skill can guide an agent through the work; it does not guarantee any coding model will reproduce a complex design in one attempt. General Blender specialist skills can complement it, but this repository does not require a particular MCP integration. No provider credential is bundled.
-
-## Four-step practical guide
-
-**Mockup → Blender model and inspection → Interactive website → Polish and test.**
-
-After installing the skill, open a Codex task in your new project folder. Invoke `$blender-to-web` in the first prompt; continue the remaining steps in that same task. In a new task, invoke it again and point the agent to your project and approved reference images.
-
-The prompts below are reusable recipes distilled from this project, **not verbatim transcripts**. They follow one example: a robotic iris for a fictional optics product. Replace that concept with your own. For our actual infinity direction, see the [saved concept prompts](assets/reference-project/outputs/hero-concepts/prompts.md), [landing-page mockup prompts](assets/reference-project/outputs/landing-page-mockups/prompts.md), and [sculpture brief](assets/reference-project/outputs/infinity-sculpture/contract.md).
-
-### 1. Design the look
-
-Copy this into your new task:
+Start a new session and type:
 
 ```text
-Use $blender-to-web to create a living 3D hero for a fictional optics
-product called LUMA. The centerpiece is a sculptural robotic iris.
-Generate three website mockup images with different art directions.
-Try charcoal and electric yellow for one. Show the headline, navigation
-and CTA, with the entire sculpture visible on a large desktop screen.
-Plan for a subtle idle light pulse, click to open/close, and drag to rotate.
-Use a still-image fallback for mobile. Keep the geometry plausible to
-build in Blender. Show me the mockups and wait for my choice before modeling.
+Use the blender-by-parts skill.
+
+Build: an original, fictional espresso machine in brushed steel, about 40 cm tall, on a workshop bench.
+It is for: a 10-second turntable film.
+Level of finish: product-photo quality, no reference.
+Project folder: ./espresso
+Blender: on PATH
+
+You are the lead. You do not model. Stop and show me the gallery, the flat views and parts file summary, the first
+real part previews, each blind round, and the cost before any rented GPU. No spending without my yes.
 ```
 
-**Review:** Choose the silhouette, colors, product story and page composition. Ask for another variation if needed. Image generation requires an available image-generation tool; this skill does not install one. The selected image is a visual reference for modeling, not an automatically converted 3D asset.
-
-### 2. Build and inspect in Blender
-
-Attach or identify the selected mockup, then send:
+And when the model exists:
 
 ```text
-Use this mockup as the approved direction. Build the iris in Blender
-using reproducible Python, starting with a simple shape and camera check.
-Keep the editable .blend and builder script. Make its blades separate
-parts with stable names and pivots so the browser can animate them.
-Export an efficient GLB and verify it by importing it into a fresh scene.
-Show rendered previews of the closed and open poses plus a side view.
-Compare them to the mockup, fix visible problems, and let me review
-the previews before integrating the asset into the website.
+Use the blender-to-web skill.
+
+Model: ./espresso/out/model.blend, built for film.
+Page: a launch page for a fictional coffee company. Visitors should watch the film, then play with the machine.
+Bar: as close to the Blender render as a browser gets on a desktop with a real graphics card. Phones get film and stills.
+
+Measure the model by section and show me the numbers. Show me three mockups and wait for my pick. Then cut the model
+down holding the look, and show me the original and the web version side by side before any page is built on it.
+Tell me plainly what is lost. Publish nothing.
 ```
 
-**Review:** Check proportions, materials, blade movement and camera framing. You can inspect renders first and open the `.blend` for a closer look. Export and rendering may happen in the same build; the checkpoint is reviewing the asset before website integration.
+## How the build works
 
-### 3. Build the interactive website
+Every step is a checkpoint where a mistake is cheap: first in a picture, then in a file of numbers, long before a render.
 
-Once the asset looks right:
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="docs/img/step1-gallery.jpg" alt="Eight concept images"><br><b>1. A gallery</b><br>Eight concept images, one idea changed in each. You pick the one that is easiest to build from measurable parts.</td>
+    <td width="33%" valign="top"><img src="docs/img/step2-flat-view.jpg" alt="A flat side view of the picked concept"><br><b>2. Flat views and a parts file</b><br>Front, side, top and rear of the pick, then <code>parts.json</code>: every part's size, position, material and count. Where a picture disagrees with the file, the file wins.</td>
+    <td width="33%" valign="top"><img src="docs/img/step3-parts.jpg" alt="The engine with every part in its own colour"><br><b>3. A team build</b><br>One builder agent per section, all at once, each writing one Python file. Seven builders finished this engine in 59 minutes.</td>
+  </tr>
+</table>
 
-```text
-Build the website around the approved iris using Three.js and the GLB.
-Match the selected mockup's layout, typography and lighting. Implement
-the idle light pulse, click-to-open/close and drag-to-rotate behavior in
-the browser. Distinguish clicks from drags and preserve rotation when
-scrolling. Keep text and buttons as normal accessible HTML. Add a pause
-control and a still fallback for mobile, reduced motion and graphics
-failure. Show the page in the browser pane so I can try it.
-```
+**4. Checks nobody can argue with.** Before any building, a fresh agent checks the parts file by arithmetic: on this engine it found 14 real clashes in a text file. After the build, a script reports anything that floats, overlaps or leaves its space. Then fresh agents see the result beside a reference, labelled only A and B, and say which looks like the professional's. The pass rule is written down before the first round.
 
-**Review:** Try the interactions and scroll through the page. Blender supplies the asset; the agent writes the website and browser behavior. Exporting a GLB does not transfer Blender's physics engine or recreate its rendered lighting automatically.
+**5. Final frames.** Time one frame, know the bill, zip the code (a few hundred kilobytes, not the model), deal the frames to rented GPUs, verify each box's frames, stop each box.
 
-### 4. Polish and test
-
-After trying the working page:
-
-```text
-Compare browser screenshots against our approved mockup at matching
-viewport sizes. Refine composition, lighting, text flow and motion.
-Check idle, click, drag, scroll, pause and fallback states. Check narrow
-layouts and keyboard access. Measure asset download size and frame timing,
-recording the actual device and browser used. Pause rendering when hidden
-or offscreen. Fix issues you find, then give me the runnable website,
-Blender source, export, poster and a short report of what was verified
-and what still needs testing on other hardware.
-```
-
-**Review:** Judge the result in motion as well as in screenshots. A desktop GPU result does not establish performance on an average laptop; test representative hardware before making that claim. Repeat the relevant step when you want to change the design.
-
-For a head start, use the copy helper below. It gives you the working infinity baseline; a new iris needs its own geometry and motion code. The skill guides that adaptation rather than making every asset interchangeable.
-
-## Start a new project without changing the reference
-
-```sh
-python scripts/new_project.py ../my-living-hero
-cd ../my-living-hero
-node outputs/infinity-site/server.cjs
-```
-
-The destination must not already exist. Set `PORT` if the original demo is still running.
-
-The copy includes the editable asset and webpage. Begin by changing one family of decisions: silhouette, tile geometry, material palette, pulse, spring behavior, camera, or page composition. The current runtime expects a specific tile count, ID format and material grouping; [read the asset contract](references/infinity.md) before swapping the GLB.
-
-## Examples from the project
-
-### Magnetic infinity — complete runnable example
-
-![Expanded infinity sculpture](assets/reference-project/outputs/infinity-sculpture/browser-expanded.png)
-
-A 1,792-piece sculpture built from a shared beveled tile mesh. The export becomes three instanced draw calls in the browser. A fixed-step spring solver handles displacement and return; the light wave uses instance metadata in a shader. The source GLB is about 373 KB.
-
-[Editable Blender file](assets/reference-project/outputs/infinity-sculpture/infinity.blend) · [Builder](assets/reference-project/outputs/infinity-sculpture/build.py) · [Runtime](assets/reference-project/outputs/infinity-site/sculpture.js) · [Technical report](assets/reference-project/outputs/infinity-sculpture/final_report.md)
-
-### Landing page — composition around the sculpture
-
-![Prepared notebook demonstration](assets/reference-project/outputs/landing-build/desktop-product.png)
-
-The example includes the hero, scroll story, source-to-answer connections, a Blender-rendered macro detail and final call to action. The product and notebook answers are fictional; no AI backend is connected. Saved mockups show how the art direction became a working layout.
-
-[Original mockup prompts](assets/reference-project/outputs/landing-page-mockups/prompts.md) · [Design system](assets/reference-project/outputs/infinity-site/DESIGN.md)
-
-### Fiber shell — architecture and source extracts
-
-![Earlier fiber interaction experiment](references/fiber-source/interactive-brush.png)
-
-The earlier shell experiment used a small set of CPU-simulated guides to deform many GPU-rendered fibers. It taught us how to retain the appearance of a groom without delivering a huge baked animation. It approximates soft motion; it does not reproduce Blender Hair Dynamics or strand collisions.
-
-This repository contains selected export/runtime source and historical evidence for that technique, **not the full runnable shell project**. [Read the fiber lessons](references/fibers.md).
-
-## How the workflow fits together
+**6. To the web**, with the second skill.
 
 ```mermaid
-flowchart LR
-    A[Concept and interaction brief] --> B[Blender Python and editable scene]
-    B --> C[Export geometry and rest data]
-    C --> D[Fresh import and visual checks]
-    D --> E[Three.js materials and interaction]
-    E --> F[Website composition and fallbacks]
-    F --> G[Browser captures and measured checks]
-    G -->|Refine| B
+flowchart TD
+    L["LEAD<br>writes the parts file, the rules and the briefs<br>never models"]
+    L --> P["Parts inspector<br>arithmetic only, before any building"]
+    P --> B1["Builder: core"] & B2["Builder: frame"] & B3["Builder: tubes"] & B4["Builder: nozzle"] & B5["Builder: ..."]
+    B1 & B2 & B3 & B4 & B5 --> A["Assembly check by numbers<br>+ a fresh build inspector"]
+    A --> J["Two fresh blind judges<br>A or B, which is the professional's?"]
+    J -->|"fail, with the three things that give it away"| B1
+    J -->|pass| O["Ready to show the owner"]
 ```
 
-Blender owns the asset. The browser owns the live visitor response. MCP or computer use can assist with inspection, while deterministic scripts preserve the reproducible work. Read [workflow decisions](references/workflow.md) for choosing between instanced parts, skeletons, guide deformation and fixed playback.
+Three rules carry it: **the parts file is the source of truth, the lead never models, and nobody marks their own work.** The full method is in [`skills/blender-by-parts/SKILL.md`](skills/blender-by-parts/SKILL.md); the prompts for the lead, a builder, the parts inspector and the blind judge are in [`prompts/`](skills/blender-by-parts/prompts).
 
-Possible next concepts include an iris, articulated robot arm, segmented face or kinetic flower. Those require their own modeling and motion work; they are ideas, not finished examples bundled here.
+<p align="center">
+  <img src="docs/img/engine-nozzle.jpg" alt="Close on the nozzle: 145 parts driven by one controller" width="80%"><br>
+  <sub>The nozzle alone is 145 parts and really moves: 18 petals driven by one controller.</sub>
+</p>
 
-## Rebuild the Blender asset
+## To the web
 
-Work inside a copy created by `new_project.py`. Put `blender` on PATH or substitute the full executable path. Blender includes the Python environment used by these scripts; do not install `bpy` with pip for this workflow.
+A film model does not export as it is. A browser cannot run Blender's shader nodes, and "decimate until it fits" throws away what made it look good. Our first cut, 350,000 triangles, lost the bolts and looked like a toy. What worked:
+
+- **Measure by section**, then set budgets by where each file is seen.
+- **Cut only what cannot be seen**: faces no ray can reach, pieces under a millimetre and a half, over-segmented flats. Decimate last and lightly.
+- **Bake the real materials** to one texture set per section, so wear, grime and heat tint are the same pixels as the film.
+- **Keep it useful to a page**: one named piece per section, a colour stored for every part, shadows baked into the vertices, meshopt compression, and a manifest the page reads.
+- **Prove it** before a page is built on it: the original and the web file side by side, same camera, same light.
+
+<p align="center">
+  <img src="docs/img/web-compare.jpg" alt="Original in Blender, the heavy web model, the light web model" width="100%"><br>
+  <sub>Blender original · the 1.66 million-triangle web model · the 328,000-triangle fallback</sub>
+</p>
+
+Then the page patterns that made it land, with code in [`references/page-patterns.md`](skills/blender-to-web/references/page-patterns.md): a film hero that starts on the frame before the action, a still that dissolves into live 3D from the same camera, view modes that do not stutter, a teardown, and film and stills for phones.
+
+<p align="center">
+  <img src="docs/img/web-hero.jpg" alt="The page's hero: a still from the film with an Ignite button" width="49%">
+  <img src="docs/img/web-teardown.jpg" alt="The engine pulled apart into six labelled sections" width="49%">
+</p>
+<p align="center">
+  <img src="docs/img/web-metal.jpg" alt="Live 3D: metal" width="32%">
+  <img src="docs/img/web-section.jpg" alt="Live 3D: coloured by section" width="32%">
+  <img src="docs/img/web-blueprint.jpg" alt="Live 3D: blueprint" width="32%">
+</p>
+
+The mistakes are written down too, so you can skip them: [`references/mistakes.md`](skills/blender-to-web/references/mistakes.md).
+
+## What it cost and what it cannot do
+
+| | Time | Rented GPU and image credits |
+|---|---|---|
+| The engine and its 22-second film | about 7 hours, unattended | 1,836 |
+| The jet and its 22-second film | about 9 hours | 929 |
+| The web page | about 3.5 hours | 124 |
+
+- **It is a day, not an afternoon**, with a person needed at about six checkpoints.
+- **The blind check reads frames.** It cannot watch motion or hear sound. Those are yours to judge, and a blind pass means "ready to show you", not "approved". In our final round both judges picked ours as the professional's, 7 against 5; the test leaned our way, because the reference was a compressed download and ours were clean renders.
+- **The browser loses bounce light, fire and haze.** That is why the hero is film.
+- **Measured on one machine**: Windows, an NVIDIA RTX 5090, Blender 5.2.1, Chrome. The tools pick whichever GPU backend they find, but only NVIDIA has been run. Laptops with built-in graphics get the light model; phones get no 3D.
+- **The packaged tools were run end to end on a small test object** (it ships with the skills, with its proof images), and two fresh agents followed each skill cold and got through. The engine numbers come from the builds these tools were generalised from. The rented-GPU scripts in this packaged form have had a local dry run only.
+- **The reference you measure against is someone else's work.** Use it for the level of finish only. Do not copy its design, do not upload it, and credit the artist when you show yours.
+
+## The original example
+
+This repository started as one skill and one small sculpture built for the browser: 1,792 tiles in three draw calls, about 373 KB, that you brush apart, drag and reassemble. It is still here and still runs with no install:
 
 ```sh
-blender --background --python outputs/infinity-sculpture/build.py -- --graybox
-blender --background --python outputs/infinity-sculpture/build.py
-blender --background --python outputs/infinity-sculpture/validate.py
-blender --background --python outputs/landing-build/render_macro.py
+node examples/infinity-hero/outputs/infinity-site/server.cjs
 ```
 
-These scripts create a fresh scene and overwrite generated files beside the scripts. The original render setup explicitly selects **NVIDIA OptiX**. On Apple, AMD, Intel or CPU-only machines, adjust the device-selection block in the builder, validator and macro renderer to the supported backend before running. The included website and `.blend` can be viewed without rerendering.
+Open **http://127.0.0.1:4175/**.
 
-After rebuilding, copy `outputs/infinity-sculpture/infinity.glb` to `outputs/infinity-site/assets/infinity.glb` and `hero.png` to `outputs/infinity-site/assets/poster.png`. If rebuilding the macro, install Pillow and convert the output:
+<p align="center">
+  <img src="examples/infinity-hero/outputs/landing-build/desktop-hero.png" alt="The infinity hero" width="80%">
+</p>
 
-```sh
-python -m pip install Pillow
-python -c "from PIL import Image; Image.open('outputs/landing-build/macro.png').save('outputs/infinity-site/assets/macro.webp', quality=90)"
-```
+Its full write-up, four-step guide and prompts are in [`examples/infinity-hero/README.md`](examples/infinity-hero/README.md). That is the light route: an asset modelled for the browser from the start. The jet engine is the heavy route. The skill covers both.
 
-See [infinity anatomy](references/infinity.md) for geometry counts, object IDs, pulse ordering and material assumptions.
-
-## Testing and known limits
-
-The saved standalone checks use the [Playwright Python library](https://playwright.dev/python/docs/library):
-
-```sh
-python -m pip install playwright
-python -m playwright install chromium
-```
-
-The historical hardware checks explicitly launch installed **Google Chrome** with Windows D3D11 arguments. Installing Chromium alone does not satisfy that `channel='chrome'` configuration; install Chrome or adapt the scripts for your browser/platform. Software rendering intentionally selects the still, so it cannot validate the live interaction.
-
-With a copied project running on port 4175, run:
-
-```sh
-python outputs/landing-build/verify.py
-python work/landing-build/check-scroll.py
-```
-
-These write screenshot/report evidence and exercise the notebook, scroll, graphics and fallback states. Some copy checks use the isolated browser context's clipboard. Make sure the server on 4175 is the project you intend to test.
-
-- The measured roughly 60 fps result is specific to the local RTX 5090 environment. Physical phones, Safari and integrated GPUs were not verified.
-- Spring motion is art-directed. There is no rigid-body collision solver or magnetic-field physics.
-- Browser reflections/shadows differ from the Cycles render.
-- Historical captures show stages of the project; the latest source includes the subsequent text-scroll refinement.
-- Packaging checks tested a fresh copied project. They did not rerun every Blender render.
-
-[Packaging validation](package-validation.json) · [Browser validation](assets/reference-project/outputs/landing-build/validation.json) · [Fresh-import metrics](assets/reference-project/outputs/infinity-sculpture/import-validation.json)
-
-## Repository guide
+## What is in the repository
 
 | Path | Contents |
-| --- | --- |
-| `SKILL.md` | Agent workflow and routing |
-| `references/` | Decisions, asset contract, prompt recipes and fiber source extracts |
-| `scripts/` | Safe skill installation and fresh-project copying |
-| `assets/reference-project/outputs/infinity-sculpture/` | Blender source, editable scene, export and evidence |
-| `assets/reference-project/outputs/infinity-site/` | Complete local website and vendored dependencies |
-| `assets/reference-project/outputs/landing-page-mockups/` | Four concept images and their saved prompts |
-| `package-manifest.json` | Packaged file sizes and SHA-256 hashes |
+|---|---|
+| [`skills/blender-by-parts/`](skills/blender-by-parts) | The build method (`SKILL.md`), prompts, the project template (shared kit, build runner with a one-render-at-a-time lock, checks by numbers, blind sheet maker, rented-GPU scripts), and a small worked example |
+| [`skills/blender-to-web/`](skills/blender-to-web) | The web checklist (`SKILL.md`), the heavy-model path, page patterns, mistakes, briefs, and the scripts that measure, cut, bake, compress and prove |
+| [`examples/infinity-hero/`](examples/infinity-hero) | The original runnable example: Blender source, GLB, and the complete page |
+| [`install.py`](install.py) | Installs the skills for Claude Code, Codex or any skills folder |
+| `docs/img/` | The images on this page |
 
-To improve the workflow, include the concept, changed asset contract, relevant source changes, a before/after capture and the device/browser used for verification. Keep large future videos/renders out of ordinary Git history; use release artifacts or Git LFS when needed.
+## Credits and licence
 
-## Credits and licensing
+Built by Chase AI with Claude. The engine, jet, film and page are original work made with these skills.
 
-No reuse license has been granted for the authored code and assets yet; their reuse rights are reserved. Third-party files retain their existing notices: [Three.js MIT](assets/reference-project/outputs/infinity-site/vendor/three/LICENSE) and [Inter SIL Open Font License](assets/reference-project/outputs/infinity-site/assets/Inter-OFL.txt).
+No reuse licence has been granted for the authored code and assets yet; their reuse rights are reserved. Third-party files keep their own notices: [Three.js, MIT](examples/infinity-hero/outputs/infinity-site/vendor/three/LICENSE) and [Inter, SIL Open Font License](examples/infinity-hero/outputs/infinity-site/assets/Inter-OFL.txt).
 
-Blender, Three.js, Codex and Figma are independent projects/products; this repository is not an official integration from their maintainers. The package contains our project files and generated reference imagery, not third-party source videos or account cookies.
+Blender, Three.js, Claude, Codex and Higgsfield are independent projects and products; this repository is not an official integration from their makers.

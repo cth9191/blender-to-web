@@ -1,0 +1,43 @@
+{
+ "what": "The contract between the model and the page, written by the lead before either is built. This example is a small test object (a beacon lamp on a post); swap in your own collections and numbers. scripts/build_web_glb.py and scripts/finish.py read the 'model' block; the page builder reads all of it plus web_out/manifest.json.",
+ "notes": [
+  "sections: listed in page order. A collection not listed here does not ship.",
+  "split_bake objects are NAME PREFIXES: '30_lens' also takes '30_lens_rib_0'.",
+  "loose_max is 0.0005 here only because the toy is 60 cm tall with 1 cm bolts. On a machine a couple of metres long use about 0.0015.",
+  "cull 'section' is the safe choice whenever the page pulls sections apart. 'model' only for a model that never comes apart.",
+  "hero_camera: paste the output of scripts/camera_at_frame.py for the hero frame."
+ ],
+ "model": {
+  "file": "beacon.glb",
+  "root": "BEACON_WEB",
+  "origin_object": "BEACON",
+  "sections": {
+   "base": {"collection": "10_base", "triangles": 4000, "atlas_px": 1024},
+   "post": {"collection": "20_post", "triangles": 7000, "atlas_px": 1024},
+   "head": {"collection": "30_head", "triangles": 7000, "atlas_px": 1024}
+  },
+  "split_bake": {
+   "head_lens": {"section": "head", "objects": ["30_lens"], "atlas_px": 1024}
+  },
+  "emissive": {
+   "lamp_glow": {"materials": ["30_lens"], "color": [1.0, 0.54, 0.12]}
+  },
+  "drop_objects": [],
+  "drop_materials": [],
+  "priority": {"keep": ["cage", "lens", "tube", "plate"], "give": ["bolt", "washer", "nut"]},
+  "loose_max": 0.0005,
+  "cull": "section",
+  "ao_distance": 0.03,
+  "normals": false
+ },
+ "page": {
+  "sections": [
+   {"id": "hero", "what": "Film or still. The main action plays the film."},
+   {"id": "live", "what": "The same object, live, from the hero's camera: drag, view modes."},
+   {"id": "teardown", "what": "One object alone, pulled apart by section."}
+  ],
+  "section_colors": {"base": "#59c7f2", "post": "#f6d64a", "head": "#ff7a5c"},
+  "hero_camera": {"what": "The camera of the hero still, in Blender world coordinates (metres, Z up), so the live view can start exactly there", "pos": [0.82, -1.55, 0.5], "look_at": [0.0, 0.0, 0.31], "lens_mm": 55, "sensor_mm": 36, "aspect": "16:9"},
+  "budgets": {"heavy": "the file from --scale 1; only where ONE of it is on screen", "light": "the file from --scale 0.3; anywhere two or more are drawn, and for laptops with built-in graphics", "phones": "no 3D: film and stills"}
+ }
+}

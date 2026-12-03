@@ -1,0 +1,12 @@
+{
+ "what": "The toy shot: 2 seconds, the camera drifts a little way round the beacon and the lamp switches on at 1.0 s.",
+ "fps": 24,
+ "frames": 48,
+ "width": 1280,
+ "height": 720,
+ "curves": {
+  "lamp": [[0.0, 0.0], [0.95, 0.0], [1.05, 1.0], [2.0, 0.85]],
+  "orbit": [[0.0, 0.0], [2.0, 1.0]]
+ },
+ "camera": {"radius": 1.75, "height": 0.5, "lens_mm": 55, "look_at": [0.0, 0.0, 0.31], "start_deg": -62, "sweep_deg": 34}
+}

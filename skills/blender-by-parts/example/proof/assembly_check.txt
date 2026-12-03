@@ -1,0 +1,20 @@
+=== sections ===
+[part] 10_base: min [-0.14, -0.14, 0.0] max [0.14, 0.14, 0.05]  tris 3584  objects 4  envelope OK
+[part] 20_post: min [-0.05, -0.05, 0.05] max [0.05, 0.05, 0.4]  tris 6300  objects 8  envelope OK
+[part] 30_head: min [-0.09, -0.09, 0.4] max [0.09, 0.09, 0.6]  tris 6208  objects 17  envelope OK
+=== section against section ===
+[overlap] 10_base x 20_post: 308 triangle pairs in 9 places (they attach: expected); most: (0.037,0.000,0.037) x50, (0.000,-0.037,0.037) x50, (-0.037,0.000,0.037) x50, (0.000,0.037,0.037) x50, (0.037,-0.037,0.037) x24, (-0.037,-0.037,0.037) x24, (0.037,0.037,0.037) x24, (-0.037,0.037,0.037) x24, (0.000,0.000,0.037) x12
+[overlap] 20_post x 30_head: 88 triangle pairs in 8 places (they attach: expected); most: (0.037,0.000,0.404) x16, (0.000,-0.037,0.404) x16, (-0.037,0.000,0.404) x16, (0.000,0.037,0.404) x16, (0.037,-0.037,0.404) x6, (-0.037,-0.037,0.404) x6, (-0.037,0.037,0.404) x6, (0.037,0.037,0.404) x6
+=== attachments ===
+[attach] 20_post -> 10_base: touching (meshes meet)
+[attach] 30_head -> 20_post: touching (meshes meet)
+=== floating objects ===
+[float] none
+=== section against section at 0.5 s (frame 13) ===
+[overlap@0.5s] 10_base x 20_post: 308 triangle pairs in 9 places (they attach: expected); most: (0.037,0.000,0.037) x50, (0.000,-0.037,0.037) x50, (-0.037,0.000,0.037) x50, (0.000,0.037,0.037) x50, (0.037,-0.037,0.037) x24, (-0.037,-0.037,0.037) x24, (0.037,0.037,0.037) x24, (-0.037,0.037,0.037) x24, (0.000,0.000,0.037) x12
+[overlap@0.5s] 20_post x 30_head: 88 triangle pairs in 8 places (they attach: expected); most: (0.037,0.000,0.404) x16, (0.000,-0.037,0.404) x16, (-0.037,0.000,0.404) x16, (0.000,0.037,0.404) x16, (0.037,-0.037,0.404) x6, (-0.037,-0.037,0.404) x6, (-0.037,0.037,0.404) x6, (0.037,0.037,0.404) x6
+=== section against section at 1.5 s (frame 37) ===
+[overlap@1.5s] 10_base x 20_post: 308 triangle pairs in 9 places (they attach: expected); most: (0.037,0.000,0.037) x50, (0.000,-0.037,0.037) x50, (-0.037,0.000,0.037) x50, (0.000,0.037,0.037) x50, (0.037,-0.037,0.037) x24, (-0.037,-0.037,0.037) x24, (0.037,0.037,0.037) x24, (-0.037,0.037,0.037) x24, (0.000,0.000,0.037) x12
+[overlap@1.5s] 20_post x 30_head: 88 triangle pairs in 8 places (they attach: expected); most: (0.037,0.000,0.404) x16, (0.000,-0.037,0.404) x16, (-0.037,0.000,0.404) x16, (0.000,0.037,0.404) x16, (0.037,-0.037,0.404) x6, (-0.037,-0.037,0.404) x6, (-0.037,0.037,0.404) x6, (0.037,0.037,0.404) x6
+[check] sections 3; outside envelope 0; overlaps between unattached sections 0; open attachments 0; floating objects 0
+=== done ===

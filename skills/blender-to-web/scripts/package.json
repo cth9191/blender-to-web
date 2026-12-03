@@ -1,0 +1,14 @@
+{
+  "name": "blender-to-web-tools",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Compress, decode and measure the GLBs made by build_web_glb.py",
+  "type": "module",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6"
+  }
+}

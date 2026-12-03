@@ -1,0 +1,549 @@
+{
+ "what": "Web GLBs cut from a Blender model by build_web_glb.py and finish.py.",
+ "compression": {
+  "method": "meshopt (EXT_meshopt_compression with KHR_mesh_quantization)",
+  "three": "import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'; gltfLoader.setMeshoptDecoder(MeshoptDecoder)",
+  "textures": "WebP inside the GLB (EXT_texture_webp). Base colour is sRGB. The second texture is roughness in green and metallic in blue."
+ },
+ "space": "glTF, Y up, metres. Blender (x, y, z) becomes glTF (x, z, -y).",
+ "vertex_colours": "COLOR_0 is baked ambient occlusion only (grey, lifted so nothing is black). three's GLTFLoader multiplies it into the base colour; apply it once, not twice.",
+ "partcolor": "Custom attribute _PARTCOLOR (vec3, linear RGB): one colour per part of the source model. In three it is geometry.attributes._partcolor.",
+ "order": "sections_in_order (and each section node's extras.order) is the page order. The exporter writes the root's children alphabetically: never rely on child order.",
+ "nodes": "Move, hide and recolour the SECTION nodes by name. The mesh under each one may carry a small transform of its own after compression: leave it alone.",
+ "root": "BEACON_WEB",
+ "sections_in_order": [
+  "base",
+  "post",
+  "head"
+ ],
+ "files": {
+  "heavy.glb": {
+   "bytes": 811276,
+   "triangles": 11881,
+   "draw_calls": 4,
+   "materials": [
+    {
+     "name": "base",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "head",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "lamp_glow",
+     "emissive": [
+      1,
+      0.5400000214576721,
+      0.11999999731779099
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "post",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "base_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 80998
+    },
+    {
+     "name": "base_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 56460
+    },
+    {
+     "name": "head_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 88716
+    },
+    {
+     "name": "head_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 59746
+    },
+    {
+     "name": "head_lens_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 64202
+    },
+    {
+     "name": "head_lens_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 49942
+    },
+    {
+     "name": "post_basecolor",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 82076
+    },
+    {
+     "name": "post_orm",
+     "mime": "image/webp",
+     "size": [
+      1024,
+      1024
+     ],
+     "bytes": 46418
+    }
+   ],
+   "texture_bytes": 528558,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    -0.14,
+    0,
+    -0.14
+   ],
+   "bbox_max": [
+    0.14,
+    0.6,
+    0.14
+   ],
+   "root_children": [
+    "base",
+    "head",
+    "post"
+   ],
+   "sections": {
+    "base": {
+     "triangles": 2776,
+     "draw_calls": 1,
+     "materials": [
+      "base"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 4
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 4,
+     "bbox_min": [
+      -0.14,
+      0,
+      -0.14
+     ],
+     "bbox_max": [
+      0.14,
+      0.05,
+      0.14
+     ],
+     "centre": [
+      0,
+      0.025,
+      0
+     ],
+     "source_triangles": 3584,
+     "source_objects": 4,
+     "hidden_faces_culled": 800,
+     "decimated": false
+    },
+    "post": {
+     "triangles": 3709,
+     "draw_calls": 1,
+     "materials": [
+      "post"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 8
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 8,
+     "bbox_min": [
+      -0.05,
+      0.05,
+      -0.05
+     ],
+     "bbox_max": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "centre": [
+      0,
+      0.225,
+      0
+     ],
+     "source_triangles": 6300,
+     "source_objects": 8,
+     "hidden_faces_culled": 2135,
+     "decimated": false
+    },
+    "head": {
+     "triangles": 5396,
+     "draw_calls": 2,
+     "materials": [
+      "head",
+      "lamp_glow"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 17
+     },
+     "partcolor_primitives": 2,
+     "partcolor_distinct": 17,
+     "bbox_min": [
+      -0.09,
+      0.4,
+      -0.09
+     ],
+     "bbox_max": [
+      0.09,
+      0.6,
+      0.09
+     ],
+     "centre": [
+      0,
+      0.5,
+      0
+     ],
+     "source_triangles": 6208,
+     "source_objects": 17,
+     "hidden_faces_culled": 798,
+     "decimated": false
+    }
+   },
+   "warnings": [],
+   "bytes_uncompressed": 2172280,
+   "source_triangles": 16092,
+   "fresh_import": {
+    "triangles": 11881,
+    "draw_calls": 4,
+    "hierarchy": {
+     "BEACON_WEB": [
+      "base",
+      "head",
+      "post"
+     ]
+    }
+   }
+  },
+  "light.glb": {
+   "bytes": 371664,
+   "triangles": 5415,
+   "draw_calls": 4,
+   "materials": [
+    {
+     "name": "base",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "head",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "lamp_glow",
+     "emissive": [
+      1,
+      0.5400000214576721,
+      0.11999999731779099
+     ],
+     "metallic": 1,
+     "roughness": 1
+    },
+    {
+     "name": "post",
+     "emissive": [
+      0,
+      0,
+      0
+     ],
+     "metallic": 1,
+     "roughness": 1
+    }
+   ],
+   "textures": [
+    {
+     "name": "base_basecolor",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 31122
+    },
+    {
+     "name": "base_orm",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 25726
+    },
+    {
+     "name": "head_basecolor",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 34732
+    },
+    {
+     "name": "head_orm",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 26088
+    },
+    {
+     "name": "head_lens_basecolor",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 28944
+    },
+    {
+     "name": "head_lens_orm",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 23144
+    },
+    {
+     "name": "post_basecolor",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 29734
+    },
+    {
+     "name": "post_orm",
+     "mime": "image/webp",
+     "size": [
+      512,
+      512
+     ],
+     "bytes": 19230
+    }
+   ],
+   "texture_bytes": 218720,
+   "attributes": [
+    "_PARTCOLOR",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "COLOR_0"
+   ],
+   "extensions": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+   ],
+   "animations": [],
+   "skins": 0,
+   "bbox_min": [
+    -0.14,
+    0,
+    -0.14
+   ],
+   "bbox_max": [
+    0.14,
+    0.6,
+    0.14
+   ],
+   "root_children": [
+    "base",
+    "head",
+    "post"
+   ],
+   "sections": {
+    "base": {
+     "triangles": 1196,
+     "draw_calls": 1,
+     "materials": [
+      "base"
+     ],
+     "extras": {
+      "order": 0,
+      "parts": 4
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 4,
+     "bbox_min": [
+      -0.14,
+      0,
+      -0.14
+     ],
+     "bbox_max": [
+      0.14,
+      0.05,
+      0.14
+     ],
+     "centre": [
+      0,
+      0.025,
+      0
+     ],
+     "source_triangles": 3584,
+     "source_objects": 4,
+     "hidden_faces_culled": 609,
+     "decimated": true
+    },
+    "post": {
+     "triangles": 2131,
+     "draw_calls": 1,
+     "materials": [
+      "post"
+     ],
+     "extras": {
+      "order": 1,
+      "parts": 8
+     },
+     "partcolor_primitives": 1,
+     "partcolor_distinct": 8,
+     "bbox_min": [
+      -0.05,
+      0.05,
+      -0.05
+     ],
+     "bbox_max": [
+      0.05,
+      0.4,
+      0.05
+     ],
+     "centre": [
+      0,
+      0.225,
+      0
+     ],
+     "source_triangles": 6300,
+     "source_objects": 8,
+     "hidden_faces_culled": 1971,
+     "decimated": true
+    },
+    "head": {
+     "triangles": 2088,
+     "draw_calls": 2,
+     "materials": [
+      "head",
+      "lamp_glow"
+     ],
+     "extras": {
+      "order": 2,
+      "parts": 17
+     },
+     "partcolor_primitives": 2,
+     "partcolor_distinct": 17,
+     "bbox_min": [
+      -0.0898,
+      0.4001,
+      -0.0898
+     ],
+     "bbox_max": [
+      0.0898,
+      0.6,
+      0.0898
+     ],
+     "centre": [
+      0,
+      0.5001,
+      0
+     ],
+     "source_triangles": 6208,
+     "source_objects": 17,
+     "hidden_faces_culled": 694,
+     "decimated": true
+    }
+   },
+   "warnings": [],
+   "bytes_uncompressed": 957736,
+   "source_triangles": 16092,
+   "fresh_import": {
+    "triangles": 5415,
+    "draw_calls": 4,
+    "hierarchy": {
+     "BEACON_WEB": [
+      "base",
+      "head",
+      "post"
+     ]
+    }
+   }
+  }
+ }
+}

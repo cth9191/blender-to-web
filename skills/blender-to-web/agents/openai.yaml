@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender to Web"
+  short_description: "Take a Blender model to a live web page and keep its look"
+  default_prompt: "Use $blender-to-web to take this Blender model to an interactive page: measure it by section, cut it down holding the look, and show me the original and the web version side by side."
